@@ -1,10 +1,13 @@
 #!/bin/zsh
 set -euo pipefail
 
-APP_DIR="/Users/rovenmelloul/Documents/LOL/lol-coach-app"
+APP_DIR="/Users/rovenmelloul/Documents/LOL/LOL2/lol-coach-app"
 RUN_DIR="/tmp/lol-coach-app"
 SERVER_PID_FILE="$RUN_DIR/server.pid"
 SERVER_LOG="$RUN_DIR/server.log"
+HOST="${HOST:-127.0.0.1}"
+PORT="${PORT:-3000}"
+VITE_PORT="${VITE_PORT:-5173}"
 
 mkdir -p "$RUN_DIR"
 
@@ -31,7 +34,7 @@ fi
 
 if [[ ! -f "$SERVER_PID_FILE" ]]; then
   echo "Démarrage du server (background)..."
-  nohup npm run server >"$SERVER_LOG" 2>&1 &
+  nohup env HOST="$HOST" PORT="$PORT" npm run server >"$SERVER_LOG" 2>&1 &
   SERVER_PID=$!
   echo "$SERVER_PID" > "$SERVER_PID_FILE"
   sleep 1
@@ -43,8 +46,7 @@ if [[ ! -f "$SERVER_PID_FILE" ]]; then
   fi
 fi
 
-echo "Démarrage du front (vite)..."
+echo "Démarrage du front (vite) sur http://$HOST:$VITE_PORT ..."
 echo "Appuie sur Ctrl+C pour arrêter le front."
 echo "Le server restera actif en fond (utilise ./stop.sh pour l'arrêter)."
-npm run dev
-
+npm run dev -- --host "$HOST" --port "$VITE_PORT"

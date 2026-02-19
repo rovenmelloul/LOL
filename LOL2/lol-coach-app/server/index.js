@@ -10,6 +10,7 @@ import { getSummonerStats } from "./opgg.js";
 
 const app = express();
 const prisma = new PrismaClient();
+const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT) || 3000;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1195,8 +1196,8 @@ app.use((error, req, res, _next) => {
     return res.status(500).json({ error: error.message || "Internal server error" });
 });
 
-app.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}`);
+const server = app.listen(port, host, () => {
+    console.log(`Server running on http://${host}:${port}`);
     setInterval(() => {
         processSyncJobs().catch((e) => console.error("Sync worker tick error:", e));
     }, 3000);
@@ -1205,6 +1206,11 @@ app.listen(port, () => {
     }, META_AUTO_SYNC_MS);
     processSyncJobs().catch((e) => console.error("Initial sync worker error:", e));
     ensureMetaSnapshotForCurrentPatch().catch((e) => console.error("Initial meta auto-sync error:", e));
+});
+
+server.on("error", (error) => {
+    console.error(`Failed to bind server on ${host}:${port}`, error);
+    process.exit(1);
 });
 
 const shutdown = async () => {
