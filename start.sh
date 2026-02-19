@@ -1,7 +1,8 @@
 #!/bin/zsh
 set -euo pipefail
 
-APP_DIR="/Users/rovenmelloul/Documents/LOL/LOL2/lol-coach-app"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_DIR="$SCRIPT_DIR/lol-coach-app"
 RUN_DIR="/tmp/lol-coach-app"
 SERVER_PID_FILE="$RUN_DIR/server.pid"
 SERVER_LOG="$RUN_DIR/server.log"

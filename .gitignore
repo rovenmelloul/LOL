@@ -1,5 +1,5 @@
-LOL2/lol-coach-app/prisma/dev.db
+lol-coach-app/prisma/dev.db
 *.db
 *.db
-LOL2/lol-coach-app/prisma/dev.db
-LOL2/lol-coach-app/node_modules/.vite/deps_temp_*/
+lol-coach-app/prisma/dev.db
+lol-coach-app/node_modules/.vite/deps_temp_*/
