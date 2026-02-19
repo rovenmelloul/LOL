@@ -1,0 +1,18 @@
+{
+  "source": "manual_patch_feed",
+  "focusRegion": "KR",
+  "rows": [
+    {
+      "champion": "Azir",
+      "lane": "MID",
+      "league": "LCK",
+      "region": "KR",
+      "presence": 90,
+      "banRate": 45,
+      "winRate": 51.2,
+      "games": 60,
+      "flex": false,
+      "weight": 1.2
+    }
+  ]
+}
